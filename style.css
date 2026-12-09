@@ -17,7 +17,9 @@
   --body: 'Manrope', sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -82,6 +84,7 @@ button {
   z-index: 20;
   background: rgba(17, 18, 15, .86);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(255, 255, 255, .09);
 }
 
@@ -114,14 +117,15 @@ button {
   transition: .2s;
 }
 
-.navlinks a:hover {
+.navlinks a:hover,
+.navlinks a.active {
   color: var(--acid);
 }
 
 .navright {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .small-btn {
@@ -132,11 +136,20 @@ button {
   border-radius: 2px;
   font: 10px var(--mono);
   cursor: pointer;
+  transition: border-color .2s, color .2s;
 }
 
 .small-btn:hover {
   border-color: var(--acid);
   color: var(--acid);
+}
+
+/* Botón hamburguesa oculto en escritorio */
+.menu-btn {
+  display: none;
+  font-size: 13px;
+  padding: 7px 11px;
+  line-height: 1;
 }
 
 /* ==========================================================================
@@ -769,17 +782,75 @@ body.light {
 .light .hero-side { border-color: var(--line); }
 .light h1 .outline { -webkit-text-stroke-color: rgba(23, 24, 18, .55); }
 .light .hero-index { color: #d2d2c6; }
+.light .navlinks { background: rgba(240, 239, 232, .97); }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints (Tablets & Móviles)
    ========================================================================== */
-@media (max-width: 800px) {
-  .navlinks { display: none; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-side { display: none; }
+@media (max-width: 900px) {
+  /* Mostrar botón hamburguesa y convertir navlinks en menú desplegable */
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navlinks {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(17, 18, 15, .97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 24px;
+    gap: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+  }
+
+  .navlinks.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .navlinks a {
+    font-size: 14px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    width: 100%;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .05);
+  }
+
+  .light .navlinks a {
+    border-bottom-color: rgba(0, 0, 0, .06);
+  }
+
+  /* Ajustes de Hero y secciones en Tablet */
+  .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-top: 24px;
+    min-height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+  .hero-index { font-size: 54px; }
   .hero { padding: 65px 0 55px; }
   .about-grid { grid-template-columns: 1fr; gap: 28px; }
-  .portrait-frame { min-height: 300px; }
+  .portrait-frame { min-height: 300px; max-width: 380px; }
   .skills { grid-template-columns: 1fr 1fr; }
   .project.wide { display: flex; grid-column: span 2; }
   .project.wide .project-visual {
@@ -794,22 +865,25 @@ body.light {
 
 @media (max-width: 540px) {
   .wrap { width: min(100% - 30px, var(--max)); }
-  .nav { height: 64px; }
-  .navright .small-btn:first-child { display: none; }
-  .hero { padding-top: 55px; }
-  h1 { font-size: clamp(52px, 16vw, 80px); }
+  .nav { height: 64px; gap: 10px; }
+  .small-btn { padding: 7px 9px; font-size: 9px; }
+  .navlinks { padding: 18px 15px; }
+  .hero { padding-top: 50px; }
+  .hero-side { flex-direction: column; align-items: flex-start; }
+  h1 { font-size: clamp(48px, 15vw, 80px); }
   .hero-bottom { display: block; }
   .hero-actions { margin-top: 25px; }
+  .hero-actions .cta { width: 100%; justify-content: space-between; }
   .section { padding: 65px 0; }
   .section-head { display: block; margin-bottom: 28px; }
   .section-note { max-width: 100%; }
   .skills, .projects, .timeline { grid-template-columns: 1fr; }
   .project.wide { grid-column: auto; }
   .project-visual { height: 210px; }
-  .facts { grid-template-columns: 1fr 1fr; }
+  .facts { grid-template-columns: 1fr; }
   .contact-panel { padding: 28px 22px; }
   .footer { flex-direction: column; }
-  .portrait-frame { min-height: 270px; }
+  .portrait-frame { min-height: 270px; max-width: 100%; }
 }
 
 /* Accessibility / Reduced Motion */

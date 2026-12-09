@@ -3,6 +3,46 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeBtn = document.getElementById('themeBtn');
   const langBtn = document.getElementById('langBtn');
   const backtop = document.getElementById('backtop');
+  const menuBtn = document.getElementById('menuBtn');
+  const navlinks = document.getElementById('navlinks');
+
+  // Responsive Mobile Menu Toggle
+  function closeMenu() {
+    if (!navlinks || !menuBtn) return;
+    navlinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = '☰';
+  }
+
+  if (menuBtn && navlinks) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Cerrar menú al hacer clic en cualquier enlace
+    navlinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Cerrar menú al tocar fuera de él
+    document.addEventListener('click', (e) => {
+      if (navlinks.classList.contains('open') && !navlinks.contains(e.target) && e.target !== menuBtn) {
+        closeMenu();
+      }
+    });
+
+    // Cerrar menú con la tecla Escape o al volver a pantalla grande
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeMenu();
+    });
+  }
 
   // Theme Toggle
   themeBtn.addEventListener('click', () => {
@@ -46,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   langBtn.addEventListener('click', () => {
     lang = lang === 'es' ? 'en' : lang === 'en' ? 'fr' : 'es';
-    langBtn.textContent = lang.toUpperCase() + ' / ' + (lang === 'es' ? 'EN' : lang==='en'?'FR':'ES');
+    langBtn.textContent = lang.toUpperCase() + ' / ' + (lang === 'es' ? 'EN' : lang === 'en' ? 'FR' : 'ES');
     
     const t = translations[lang];
     if (!t) {

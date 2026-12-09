@@ -21,16 +21,20 @@
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#inicio">BA<span>.</span></a>
-      <nav class="navlinks">
+      
+      <nav class="navlinks" id="navlinks">
         <a href="#perfil">Perfil</a>
         <a href="#habilidades">Lo que hago</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#certificaciones">Certificaciones</a>
         <a href="#contacto">Contacto</a>
       </nav>
+
       <div class="navright">
         <button class="small-btn" id="langBtn" aria-label="Cambiar idioma">ES / EN</button>
         <button class="small-btn" id="themeBtn" aria-label="Cambiar tema">◐ TEMA</button>
+        <!-- Botón de menú hamburguesa para móviles/tablets -->
+        <button class="small-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
@@ -177,8 +181,8 @@
           <p class="section-note">Ejercicios, soluciones y experimentos que convierten teoría en experiencia.</p>
         </div>
         <div class="projects">
-          <a class="project-link" href="PROYECTO BARRON/PAGINA PRINCIPAL.html" target="_blank" rel="noopener">
-            <article class="project wide">
+          <a class="project-link wide" href="PROYECTO BARRON/PAGINA PRINCIPAL.html" target="_blank" rel="noopener">
+            <article class="project">
               <div class="project-visual">
                 <div class="visual-art"><span class="visual-word">ANG.</span></div>
                 <span class="visual-code">WEB / COMMERCE / 001</span>
@@ -327,7 +331,7 @@
     </section>
 
     <!-- Contact Panel Section -->
-    <section class="wrap" id="contacto" style="padding:70px 0 0">
+    <section class="wrap contact-wrap" id="contacto">
       <div class="contact-panel reveal">
         <div>
           <div class="section-kicker">06 / SIGUIENTE PASO</div>
